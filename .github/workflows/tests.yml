@@ -9,17 +9,22 @@ jobs:
   test:
     name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.9", "3.x"]
-        exclude:
-          - os: macos-latest       # Apple işlemcili makinelerde 3.9 derlemesi yok
-            python-version: "3.9"
         include:
+          # Python 3.9 hazır derlemesi ubuntu-24.04'te artık yok; 22.04 kullanılır.
+          - os: ubuntu-22.04
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.x"
+          - os: windows-latest
+            python-version: "3.9"
+          - os: windows-latest
+            python-version: "3.x"
           - os: macos-latest
-            python-version: "3.10"
+            python-version: "3.x"
     defaults:
       run:
         shell: bash

@@ -1,17 +1,17 @@
 # Çok Alanlı (Zone / Parametric) E-Ticaret Ürün Arama Motoru
 
-[![Testler](https://github.com/nisanurdemirci/zone-search-eticaret/actions/workflows/tests.yml/badge.svg)](https://github.com/nisanurdemirci/zone-search-eticaret/actions/workflows/tests.yml)
+[![Testler](https://github.com/EfeSurmen/zone-search-eticaret/actions/workflows/tests.yml/badge.svg)](https://github.com/EfeSurmen/zone-search-eticaret/actions/workflows/tests.yml)
 
 **Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği, Proje 1.2**, kategori: Arama Motoru Geliştirme
 
 | Öğrenci numarası | Ad soyad | GitHub |
 |---|---|---|
-| 21YÖBİ1041 | Efe Baran Sürmen | https://github.com/EfeSurmen |
-| 22YÖBİ1020 | Nisa Nur Demirci | https://github.com/nisanurdemirci |
+| 21YÖBİ1041 | Efe Baran Sürmen | [EfeSurmen](https://github.com/EfeSurmen) |
+| 22YÖBİ1020 | Nisa Nur Demirci | [nisanurdemirci](https://github.com/nisanurdemirci) |
 
 - **Web sitesi (kurulum gerekmez):** https://efesurmen.github.io/zone-search-eticaret/
 - **Teknik proje raporu:** [`rapor/Teknik_Proje_Raporu.pdf`](rapor/Teknik_Proje_Raporu.pdf) ([Word sürümü](rapor/Teknik_Proje_Raporu.docx))
-- **Kaynak kod:** https://github.com/nisanurdemirci/zone-search-eticaret
+- **Kaynak kod:** https://github.com/EfeSurmen/zone-search-eticaret ve https://github.com/nisanurdemirci/zone-search-eticaret (aynı proje, iki ekip üyesinin hesabında)
 
 Bu projede e-ticaret ürünleri **başlık, marka, açıklama ve müşteri yorumu** bölgelerine ayrılarak bölgesel ters dizinde (zone index) tutulur. Sonuçlar **ağırlıklı bölge skoru** (dört eşleşme yöntemiyle, BM25F dahil) ile sıralanır, arama istenirse tek bir bölgeyle sınırlanabilir (`marka:apple kılıf`) ve **kategori, fiyat aralığı ve puan** filtreleri parametrik bir indeksle sorguya eklenir. Farklı bölge ağırlıklarının arama hassasiyetine ve tahmini tıklama oranına (CTR) etkisi, elle etiketlenmiş 33 test sorgusu üzerinde istatistiksel testlerle karşılaştırılmıştır.
 
@@ -22,7 +22,7 @@ Bu projede e-ticaret ürünleri **başlık, marka, açıklama ve müşteri yorum
 | Kriter | Ağırlık | Projede nerede |
 |---|---|---|
 | Teorik doğruluk ve algoritma mimarisi | %30 | Bölgesel ters dizin, ağırlıklı bölge skoru (Σ gᵢ·sᵢ), dört eşleşme yöntemi (kapsama, Boolean, TF-IDF lnc.ltc, BM25F), bölgede arama (`marka:apple`), ikili aramalı parametrik indeks, k-gram + düzenleme mesafesiyle yazım düzeltme. Rapor Bölüm 2–3, `src/` |
-| Kod kalitesi ve modülerlik | %25 | Her sorumluluk ayrı modülde (`src/`), tip ipuçları, açıklayıcı hata sınıfları (`CatalogError`, `WeightError`, `APIError`), 107 birim testi, GitHub Actions ile Windows, macOS ve Linux'ta, Python 3.9 (macOS'ta 3.10) ve en yeni sürümde otomatik test |
+| Kod kalitesi ve modülerlik | %25 | Her sorumluluk ayrı modülde (`src/`), tip ipuçları, açıklayıcı hata sınıfları (`CatalogError`, `WeightError`, `APIError`), 109 birim testi, GitHub Actions ile Windows, macOS ve Linux'ta, Python 3.9 (Windows ve Linux'ta) ve en yeni sürümde otomatik test |
 | Deneysel başarım ve analiz | %25 | P@3, R-Precision, Recall@5, MAP, MRR, NDCG@3/5, tahmini CTR@3, gecikme; %95 güven aralıkları; t-testi, Wilcoxon ve permütasyon testleri; duyarlılık, ızgara arama, çapraz doğrulama, eşleşme yöntemleri, düz indeks (BM25) karşılaştırması, ön işleme ablasyonu, yazım hatası deneyi. `experiments.py`, `outputs/` |
 | Teknik proje raporu | %12 | `rapor/Teknik_Proje_Raporu.pdf` |
 | Demo ve sunum / arayüz | %8 | Web sitesi (`python server.py` ya da GitHub Pages) ve komut satırı (`cli.py`) |
@@ -44,7 +44,7 @@ Bu projede e-ticaret ürünleri **başlık, marka, açıklama ve müşteri yorum
 Python 3.9 veya üzeri yeterli; **site ve komut satırı için hiçbir paket kurmak gerekmez.**
 
 ```bash
-git clone https://github.com/nisanurdemirci/zone-search-eticaret.git
+git clone https://github.com/EfeSurmen/zone-search-eticaret.git   # ya da: git clone https://github.com/nisanurdemirci/zone-search-eticaret.git
 cd zone-search-eticaret
 python server.py          # site http://localhost:8000 adresinde açılır
 ```
@@ -73,7 +73,7 @@ Deneyleri yeniden üretmek ve testleri çalıştırmak için paketler gerekir:
 ```bash
 python -m pip install -r requirements.txt
 python experiments.py     # bütün deneyler, tablolar ve grafikler (~15 s)
-python -m pytest          # 107 birim testi
+python -m pytest          # 109 birim testi
 python generate_data.py   # katalog ve test sorgularını yeniden üretir
 ```
 

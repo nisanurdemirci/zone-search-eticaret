@@ -46,7 +46,9 @@ TEAM = [
     {"student_no": "21YÖBİ1041", "name": "Efe Baran Sürmen", "github": "https://github.com/EfeSurmen"},
     {"student_no": "22YÖBİ1020", "name": "Nisa Nur Demirci", "github": "https://github.com/nisanurdemirci"},
 ]
-GITHUB_URL = "https://github.com/nisanurdemirci/zone-search-eticaret"
+GITHUB_URL = "https://github.com/EfeSurmen/zone-search-eticaret"
+# Proje iki ekip üyesinin hesabında da yayımlanır.
+REPOS = [GITHUB_URL, "https://github.com/nisanurdemirci/zone-search-eticaret"]
 PAGES_URL = "https://efesurmen.github.io/zone-search-eticaret/"
 SORTS = ("relevance", "price_asc", "price_desc", "rating")
 WORD = re.compile(r"[0-9A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]+")
@@ -138,6 +140,7 @@ class WebAPI:
             "scoring_modes": [{"key": k, "label": SCORING_TR[k], "detail": v} for k, v in SCORING_MODES.items()],
             "team": TEAM,
             "github": GITHUB_URL,
+            "repos": REPOS,
             "pages": PAGES_URL,
             "examples": ["apple iphone 15 pro", "gürültü engelleyici kulaklık", "marka:apple kılıf",
                          "su geçirmez mont", "kahve makinesi", "samsng kulaklk"],
