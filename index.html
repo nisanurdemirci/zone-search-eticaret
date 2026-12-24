@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bölgesel Ürün Arama - Proje 1.2</title>
+  <meta name="description" content="Başlık, marka, açıklama ve yorum bölgelerine ayrılmış ürün kataloğunda ağırlıklı bölge skoru ile arama." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='5' rx='2' fill='%233245A8'/%3E%3Crect x='2' y='11' width='20' height='5' rx='2' fill='%230A8F84'/%3E%3Crect x='2' y='18' width='14' height='5' rx='2' fill='%23B7791F'/%3E%3Crect x='2' y='25' width='8' height='5' rx='2' fill='%23B23A6B'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#1b2452" />
+  <link rel="preload" href="web/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="web/app.css" />
+</head>
+<body>
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Ana sayfa: ürün arama">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="4" width="28" height="5" rx="2" class="z-title" />
+        <rect x="2" y="11" width="20" height="5" rx="2" class="z-brand" />
+        <rect x="2" y="18" width="14" height="5" rx="2" class="z-description" />
+        <rect x="2" y="25" width="8" height="5" rx="2" class="z-review" />
+      </svg>
+      <span>Bölgesel Ürün Arama</span>
+    </a>
+    <nav class="nav" aria-label="Sayfalar">
+      <a href="#/" data-route="ara">Ara</a>
+      <a href="#/deneyler" data-route="deneyler">Deneyler</a>
+      <a href="#/dizin" data-route="dizin">Dizin</a>
+      <a href="#/hakkinda" data-route="hakkinda">Hakkında</a>
+    </nav>
+    <span class="engine-status" id="engine-status" title="Arama motorunun çalıştığı yer">Bağlanıyor</span>
+  </header>
+
+  <div id="boot" class="boot" hidden>
+    <div class="boot-box">
+      <div class="boot-bar"><span id="boot-progress"></span></div>
+      <p id="boot-text">Arama motoru tarayıcıda hazırlanıyor…</p>
+      <p class="muted small">Sunucu bulunamadığı için Python kodu doğrudan tarayıcıda çalıştırılıyor. İlk açılış bağlantı hızına göre 10–30 saniye sürer.</p>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><strong>Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği</strong>, Proje 1.2: Çok Alanlı (Zone / Parametric) E-Ticaret Ürün Arama Motoru</div>
+      <div id="footer-team"></div>
+    </div>
+  </footer>
+
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-labelledby="drawer-title" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Ürün</h2>
+      <button class="icon-btn" data-close-drawer aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+  <div id="scrim" class="scrim" hidden data-close-drawer></div>
+
+  <dialog id="lightbox" class="lightbox">
+    <form method="dialog"><button class="icon-btn" aria-label="Kapat" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></form>
+    <img id="lightbox-img" alt="" />
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <noscript><p class="noscript">Bu site JavaScript gerektirir.</p></noscript>
+  <script type="module" src="web/app.js"></script>
+</body>
+</html>
